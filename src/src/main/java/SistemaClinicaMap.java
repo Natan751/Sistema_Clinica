@@ -3,7 +3,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public class SistemaClinicaMap implements SistemaClinica {
+public class SistemaClinicaMap implements SistemaClinicaInterface {
 
     private Map<String, Paciente> pacientes;
     private GravadorDeDados gravador;

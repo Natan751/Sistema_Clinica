@@ -3,7 +3,7 @@ import java.io.IOException;
 
 public class TelaPrincipal extends JFrame {
 
-    private SistemaClinica sistema;
+    private SistemaClinicaInterface sistema;
 
     public TelaPrincipal() {
 
