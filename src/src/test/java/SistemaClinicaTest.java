@@ -2,38 +2,57 @@ public class SistemaClinicaTest {
 
     public static void main(String[] args) {
 
-        SistemaClinica sistema = new SistemaClinica();
+        testarCadastroPesquisa();
 
-        Paciente p1 =
-                new Paciente("João",25,"111","99999-1111");
+        testarRemocao();
 
-        Paciente p2 =
-                new Paciente("Maria",30,"222","99999-2222");
+    }
 
-        sistema.cadastrarPaciente(p1);
-        sistema.cadastrarPaciente(p2);
+    public static void testarCadastroPesquisa() {
 
-        System.out.println("Pesquisa:");
+        SistemaClinica sistema =
+                new SistemaClinicaMap();
+
+        Paciente p =
+                new Paciente(
+                        "João",
+                        20,
+                        "111",
+                        "9999");
+
+        sistema.cadastrarPaciente(p);
 
         System.out.println(
                 sistema.pesquisarPaciente("111"));
 
+    }
+
+    public static void testarRemocao() {
+
+        SistemaClinica sistema =
+                new SistemaClinicaMap();
+
+        Paciente p =
+                new Paciente(
+                        "Maria",
+                        30,
+                        "222",
+                        "8888");
+
+        sistema.cadastrarPaciente(p);
+
         try {
 
-            sistema.removerPaciente("111");
+            sistema.removerPaciente("222");
 
             System.out.println("Paciente removido.");
 
-        } catch (PacienteInexistenteException e) {
+        }
+
+        catch (PacienteInexistenteException e) {
 
             System.out.println(e.getMessage());
 
-        }
-
-        System.out.println("Pacientes restantes:");
-
-        for (Paciente p : sistema.listarPacientes()) {
-            System.out.println(p);
         }
 
     }
