@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.Scanner;
 
 public class ProgramaPrincipal {
@@ -7,6 +8,16 @@ public class ProgramaPrincipal {
         Scanner sc = new Scanner(System.in);
 
         SistemaClinica sistema = new SistemaClinica();
+
+        try {
+
+            sistema.recuperarDados();
+
+        } catch (IOException e) {
+
+            System.out.println("Nenhum arquivo encontrado.");
+
+        }
 
         try {
 
@@ -22,21 +33,28 @@ public class ProgramaPrincipal {
             System.out.print("Telefone: ");
             String telefone = sc.nextLine();
 
-            Paciente paciente = new Paciente(nome, idade, cpf, telefone);
+            Paciente paciente =
+                    new Paciente(nome, idade, cpf, telefone);
 
-            sistema.adicionarPaciente(paciente);
+            if (sistema.cadastrarPaciente(paciente)) {
 
-            System.out.println("\nPaciente cadastrado!\n");
+                sistema.salvarDados();
 
-            sistema.listarPacientes();
+                System.out.println("Paciente cadastrado!");
+
+            } else {
+
+                System.out.println("Paciente já existe.");
+
+            }
 
         } catch (NumberFormatException e) {
 
             System.out.println("Idade inválida.");
 
-        } catch (IllegalArgumentException e) {
+        } catch (IOException e) {
 
-            System.out.println(e.getMessage());
+            System.out.println("Erro ao salvar arquivo.");
 
         }
 

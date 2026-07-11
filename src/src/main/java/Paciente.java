@@ -1,25 +1,24 @@
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Paciente {
+public class Paciente implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String nome;
     private int idade;
     private String cpf;
     private String telefone;
 
-    // Construtor vazio
     public Paciente() {
     }
 
-    // Construtor com parâmetros
     public Paciente(String nome, int idade, String cpf, String telefone) {
         this.nome = nome;
         this.idade = idade;
         this.cpf = cpf;
         this.telefone = telefone;
     }
-
-    // Gets e Sets
 
     public String getNome() {
         return nome;
@@ -52,8 +51,6 @@ public class Paciente {
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
-
-    // Outro método
 
     public boolean ehMaiorDeIdade() {
         return idade >= 18;

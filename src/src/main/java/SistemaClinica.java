@@ -1,41 +1,70 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.io.IOException;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
-public class SistemaClinica {
+public class SistemaClinica implements SistemaClinicaInterface {
 
-    private List<Paciente> pacientes;
+    private Map<String, Paciente> pacientes;
+    private GravadorDeDados gravador;
 
     public SistemaClinica() {
-        pacientes = new ArrayList<>();
+        pacientes = new HashMap<>();
+        gravador = new GravadorDeDados();
     }
 
-    public void adicionarPaciente(Paciente paciente) {
+    @Override
+    public boolean cadastrarPaciente(Paciente paciente) {
 
-        if (pacientes.contains(paciente)) {
-            throw new IllegalArgumentException("Paciente já cadastrado.");
+        if (pacientes.containsKey(paciente.getCpf())) {
+            return false;
         }
 
-        pacientes.add(paciente);
+        pacientes.put(paciente.getCpf(), paciente);
+
+        return true;
     }
 
-    public Paciente buscarPaciente(String cpf) {
+    @Override
+    public Paciente pesquisarPaciente(String cpf) {
 
-        for (Paciente p : pacientes) {
+        return pacientes.get(cpf);
 
-            if (p.getCpf().equals(cpf)) {
-                return p;
-            }
-
-        }
-
-        throw new IllegalArgumentException("Paciente não encontrado.");
     }
 
-    public void listarPacientes() {
+    @Override
+    public boolean removerPaciente(String cpf)
+            throws PacienteInexistenteException {
 
-        for (Paciente p : pacientes) {
-            System.out.println(p);
+        if (!pacientes.containsKey(cpf)) {
+
+            throw new PacienteInexistenteException();
+
         }
+
+        pacientes.remove(cpf);
+
+        return true;
+    }
+
+    @Override
+    public Collection<Paciente> listarPacientes() {
+
+        return pacientes.values();
+
+    }
+
+    @Override
+    public void salvarDados() throws IOException {
+
+        gravador.salvarPacientes(pacientes);
+
+    }
+
+    @Override
+    public void recuperarDados() throws IOException {
+
+        pacientes = gravador.recuperarPacientes();
 
     }
 
